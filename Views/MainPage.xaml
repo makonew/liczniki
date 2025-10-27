@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Liczniki_MP22.Views.MainPage"
+             Title="Counter">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="16">
+            <Border>
+                <VerticalStackLayout Spacing="8">
+                    <Entry Placeholder="Name" Text="{Binding NewName}" />
+                    <Entry Placeholder="Initial value" Keyboard="Numeric"
+                 Text="{Binding NewInitialValueText}" />
+                    <Entry Placeholder="#RRGGBB" Text="{Binding NewColorHex}" />
+                    <Button Text="Add counter" Command="{Binding AddCommand}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <CollectionView ItemsSource="{Binding Counters}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Padding="12" Margin="0,8">
+                            <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto"
+                    RowDefinitions="Auto,Auto">
+                                <Label Grid.Row="0" Grid.Column="0"
+                       Text="{Binding Name}"
+                       FontAttributes="Bold" />
+                                <BoxView Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="4"
+                         HeightRequest="4" Margin="8,0,0,0"
+                         Color="{Binding ColorHex}" />
+
+                                <Button Grid.Row="1" Grid.Column="1" Text="-" Clicked="OnDecrementClicked" />
+                                <Label Grid.Row="1" Grid.Column="2"
+                                   Text="{Binding Value}"
+                                   VerticalTextAlignment="Center"
+                                   HorizontalTextAlignment="Center" />
+                                <Button Grid.Row="1" Grid.Column="3"
+                                Text="+" Clicked="OnIncrementClicked" />
+
+                                <HorizontalStackLayout Grid.Row="1" Grid.Column="4" Spacing="8">
+                                    <Button Text="Reset" Clicked="OnResetClicked" />
+                                    <Button Text="Delete" Clicked="OnDeleteClicked" />
+                                </HorizontalStackLayout>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
